@@ -34,7 +34,7 @@ app.add_middleware(
         origin.strip()
         for origin in os.getenv(
             "TICKETROUTER_CORS_ORIGINS",
-            "http://127.0.0.1:5173,http://localhost:5173"
+            "http://127.0.0.1:5173,http://localhost:5173,https://ticketrouter-frontend-ha9j.onrender.com"
         ).split(",")
         if origin.strip()
     ],
