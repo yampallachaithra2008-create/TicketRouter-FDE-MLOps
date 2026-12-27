@@ -6,11 +6,11 @@ retraining or redeploying the production model unnecessarily.
 
 ## Services and locations
 
-- GitHub: https://github.com/scott2srikanth1/ticketrouter
+- GitHub: https://github.com/yampallachaithra2008-create/TicketRouter-FDE-MLOps
 - Branch: main
-- Backend: https://ticketrouter-api.onrender.com
-- Frontend: https://ticketrouter-frontend.onrender.com
-- API documentation: https://ticketrouter-api.onrender.com/docs
+- Backend: https://ticketrouter-backend-29gw.onrender.com
+- Frontend: https://ticketrouter-frontend-ha9j.onrender.com
+- API documentation: https://ticketrouter-backend-29gw.onrender.com/docs
 - DVC remote: Google Drive /MyDrive/ticketrouter-dvc
 - MLflow tracking database: Google Drive backup, when available.
 
@@ -45,13 +45,13 @@ retraining or redeploying the production model unnecessarily.
 ## Production endpoints
 
 Health:
-https://ticketrouter-api.onrender.com/health
+https://ticketrouter-backend-29gw.onrender.com/health
 
 Tickets:
-https://ticketrouter-api.onrender.com/api/tickets
+https://ticketrouter-backend-29gw.onrender.com/api/tickets
 
 API documentation:
-https://ticketrouter-api.onrender.com/docs
+https://ticketrouter-backend-29gw.onrender.com/docs
 ## CI Failure and Root Cause
 
 ### Failure observed
