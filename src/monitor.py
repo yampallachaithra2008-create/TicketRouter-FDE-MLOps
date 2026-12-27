@@ -8,11 +8,11 @@ from datetime import datetime, timezone
 from evidently import Report
 from evidently.presets import DataDriftPreset
 
-
 API_URL = os.getenv(
     "TICKETROUTER_API_URL",
-    "https://ticketrouter-api.onrender.com/api/tickets"
+    "https://ticketrouter-backend-29gw.onrender.com/api/tickets"
 )
+
 
 REFERENCE_PATH = "reference_monitoring.csv"
 REPORT_DIR = "reports"
