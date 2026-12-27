@@ -36,6 +36,8 @@ jobs:
           pip install -r requirements-monitor.txt
 
       - name: Run Evidently monitoring
+        env:
+          TICKETROUTER_API_URL: https://ticketrouter-backend-29gw.onrender.com/api/tickets
         run: |
           python -m src.monitor
 
