@@ -39,7 +39,11 @@ def build_monitoring_features(
         "word_count": text.str.split().str.len().astype("float64"),
         "queue": df[queue_column].astype(str)
     })
+
+
 def fetch_production_tickets():
+
+    
     print("Monitoring API URL:", API_URL)
 
     response = requests.get(API_URL, timeout=120)
@@ -50,7 +54,7 @@ def fetch_production_tickets():
     data = response.json()
 
     print("API Response Count:", data.get("count"))
-    
+
     tickets = data.get("tickets", [])
 
     print("Tickets Retrieved:", len(tickets))
@@ -66,13 +70,9 @@ def fetch_production_tickets():
         }
         for t in tickets
     ])
-
-
+def run_monitoring():
 
     
-
-
-def run_monitoring():
     os.makedirs(REPORT_DIR, exist_ok=True)
 
     # Load the privacy-safe baseline artifact.
