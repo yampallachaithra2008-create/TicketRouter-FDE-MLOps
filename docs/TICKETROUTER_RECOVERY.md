@@ -52,3 +52,36 @@ https://ticketrouter-api.onrender.com/api/tickets
 
 API documentation:
 https://ticketrouter-api.onrender.com/docs
+## CI Failure and Root Cause
+
+### Failure observed
+
+The GitHub Actions workflow `TicketRouter Evidently Monitoring` failed while running:
+
+`python -m src.monitor`
+
+The backend API returned HTTP 200, but the response contained zero tickets:
+
+```json
+{
+  "count": 0,
+  "tickets": []
+}
+```
+
+The monitoring script stopped with:
+
+`RuntimeError: No production tickets available.`
+
+### Root cause
+
+The backend was reachable, but no production tickets were available in its database. The monitoring script requires ticket records to calculate data drift.
+
+### Resolution and prevention
+
+- Confirm that the backend health endpoint and tickets API are accessible.
+- Ensure production tickets are stored in persistent storage.
+- Run monitoring again after production ticket records become available.
+- Do not interpret the local synthetic-data drift report as proof of production model degradation.
+
+**Status:** Root cause identified. Production monitoring requires persistent ticket data before the scheduled workflow can complete successfully.
