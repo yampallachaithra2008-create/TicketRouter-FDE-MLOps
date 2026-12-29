@@ -37,7 +37,7 @@ def build_monitoring_features(
     return pd.DataFrame({
         "text_length": text.str.len().astype("float64"),
         "word_count": text.str.split().str.len().astype("float64"),
-        "queue": df[queue_column].astype(str)
+        "queue": df[queue_column].astype("category")
     })
 
 
@@ -88,7 +88,7 @@ def run_monitoring():
 
     reference["text_length"] = reference["text_length"].astype("float64")
     reference["word_count"] = reference["word_count"].astype("float64")
-    reference["queue"] = reference["queue"].astype(str)
+    reference["queue"] = reference["queue"].astype("category")
 
     production_raw = fetch_production_tickets()
 
