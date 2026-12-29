@@ -340,3 +340,15 @@ def report_queues():
         "queue_count": len(results),
         "queues": results,
     }
+@app.delete("/api/tickets/clear-test")
+def clear_test_ticket():
+    with get_connection() as connection:
+        cursor = connection.execute(
+            "DELETE FROM tickets WHERE id = 1"
+        )
+        connection.commit()
+
+    return {
+        "message": "Test ticket deleted",
+        "deleted_count": cursor.rowcount
+    }
